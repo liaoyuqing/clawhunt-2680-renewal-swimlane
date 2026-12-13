@@ -1,0 +1,258 @@
+{
+  "tool": "tools/check_ac.py",
+  "passed": 28,
+  "total": 28,
+  "ok": true,
+  "checks": [
+    {
+      "id": "C1.1",
+      "ac": "AC1",
+      "requirement": "流程泳道图至少 6 条岗位泳道",
+      "metric": "drawio swimlane 顶点数 >= 6",
+      "actual": 6,
+      "pass": true
+    },
+    {
+      "id": "C1.2",
+      "ac": "AC1",
+      "requirement": "至少 14 个步骤节点",
+      "metric": "带 stepNo 的节点数 >= 14",
+      "actual": 23,
+      "pass": true
+    },
+    {
+      "id": "C1.3T-90",
+      "ac": "AC1",
+      "requirement": "包含 90/60/30 天定时事件",
+      "metric": "定时事件标题含 T-90",
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "C1.3T-60",
+      "ac": "AC1",
+      "requirement": "包含 90/60/30 天定时事件",
+      "metric": "定时事件标题含 T-60",
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "C1.3T-30",
+      "ac": "AC1",
+      "requirement": "包含 90/60/30 天定时事件",
+      "metric": "定时事件标题含 T-30",
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "C1.4",
+      "ac": "AC1",
+      "requirement": "每个步骤落在某条泳道内",
+      "metric": "带 laneName 属性的节点数 == 节点总数",
+      "actual": "23/23",
+      "pass": true
+    },
+    {
+      "id": "C1.5",
+      "ac": "AC1",
+      "requirement": "每条泳道有岗位名称",
+      "metric": "swimlane 名称非空数 == 泳道数",
+      "actual": "6/6",
+      "pass": true
+    },
+    {
+      "id": "C2.1",
+      "ac": "AC2",
+      "requirement": "两级超时升级",
+      "metric": "升级规则行数 == 2",
+      "actual": 2,
+      "pass": true
+    },
+    {
+      "id": "C2.2",
+      "ac": "AC2",
+      "requirement": "一级在到期前 30 天、二级在到期前 15 天触发",
+      "metric": "T-30 与 T-15 各一行",
+      "actual": [
+        "到期前 30 天（T-30）",
+        "到期前 15 天（T-15）"
+      ],
+      "pass": true
+    },
+    {
+      "id": "C2.3",
+      "ac": "AC2",
+      "requirement": "写明接收岗位",
+      "metric": "每级接收岗位非空且为泳道岗位",
+      "actual": [
+        "招商主管",
+        "管理层"
+      ],
+      "pass": true
+    },
+    {
+      "id": "C2.4",
+      "ac": "AC2",
+      "requirement": "升级事件在图中以定时事件呈现",
+      "metric": "定时事件标题含 T-30 与 T-15",
+      "actual": [
+        "18. T-30 一级升级",
+        "19. T-15 二级升级"
+      ],
+      "pass": true
+    },
+    {
+      "id": "C2.5",
+      "ac": "AC2",
+      "requirement": "升级接收岗位落到图中节点属性",
+      "metric": "kind=event 且 receiver 非空的节点数 == 定时事件数",
+      "actual": "4/4",
+      "pass": true
+    },
+    {
+      "id": "C3.1",
+      "ac": "AC3",
+      "requirement": "状态枚举表 7 个状态",
+      "metric": "状态行数 == 7",
+      "actual": 7,
+      "pass": true
+    },
+    {
+      "id": "C3.2",
+      "ac": "AC3",
+      "requirement": "每个状态有业务含义与进入条件",
+      "metric": "含义/进入条件非空的状态数",
+      "actual": 7,
+      "pass": true
+    },
+    {
+      "id": "C3.3",
+      "ac": "AC3",
+      "requirement": "状态流转条件完整",
+      "metric": "流转行数 >= 7 且每行触发条件非空",
+      "actual": "13 rows, 13 cond",
+      "pass": true
+    },
+    {
+      "id": "C3.4",
+      "ac": "AC3",
+      "requirement": "每个状态至少参与一条流转",
+      "metric": "被流转覆盖的状态数 / 7",
+      "actual": "7/7",
+      "pass": true
+    },
+    {
+      "id": "C3.5",
+      "ac": "AC3",
+      "requirement": "流转条件只使用已定义状态",
+      "metric": "源/目标状态均属于枚举",
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "C4.1",
+      "ac": "AC4",
+      "requirement": "退租与退出以子流程符号呈现",
+      "metric": "kind=subprocess 且标题含退租",
+      "actual": [
+        "10. 报价审批子流程",
+        "23. 退租与退出流程"
+      ],
+      "pass": true
+    },
+    {
+      "id": "C4.2",
+      "ac": "AC4",
+      "requirement": "子流程符号为双边框矩形",
+      "metric": "子流程节点 style 含 double/backgroundOutline",
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "C4.3",
+      "ac": "AC4",
+      "requirement": "不续约分支有独立判断与登记节点",
+      "metric": "是否续约? -> 登记不续约原因 连线存在",
+      "actual": [
+        "N22",
+        "N18"
+      ],
+      "pass": true
+    },
+    {
+      "id": "C4.4",
+      "ac": "AC4",
+      "requirement": "不续约分支带条件标签",
+      "metric": "不续约连线标签",
+      "actual": [
+        "不续约"
+      ],
+      "pass": true
+    },
+    {
+      "id": "C4.5",
+      "ac": "AC4",
+      "requirement": "登记后指向退租与退出流程子流程",
+      "metric": "登记不续约原因 -> 退租与退出流程 连线存在",
+      "actual": [
+        [
+          "N18",
+          "N19",
+          "转入退租"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "C4.6",
+      "ac": "AC4",
+      "requirement": "退租与退出流程在图中可见",
+      "metric": "子流程标题含退出",
+      "actual": [
+        "10. 报价审批子流程",
+        "23. 退租与退出流程"
+      ],
+      "pass": true
+    },
+    {
+      "id": "C5.1",
+      "ac": "AC1",
+      "requirement": "PNG 与 drawio 画布同比例",
+      "metric": "PNG 宽高比 == drawio 画布宽高比",
+      "actual": "3192x1138 vs 2456x876",
+      "pass": true
+    },
+    {
+      "id": "C5.2",
+      "ac": "完整性",
+      "requirement": "PDF 单页且可打开",
+      "metric": "PDF 页数 == 1",
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "id": "C5.3",
+      "ac": "AC3",
+      "requirement": "工作簿含 6 张表（概览+5 明细）",
+      "metric": "sheet 数 == 6",
+      "actual": 6,
+      "pass": true
+    },
+    {
+      "id": "C5.4",
+      "ac": "AC1",
+      "requirement": "drawio 文件为合法 XML 且含 mxGraphModel",
+      "metric": "mxGraphModel 存在",
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "C5.5",
+      "ac": "AC4",
+      "requirement": "SVG 矢量图存在",
+      "metric": "SVG 字节数 > 5000",
+      "actual": 21589,
+      "pass": true
+    }
+  ]
+}

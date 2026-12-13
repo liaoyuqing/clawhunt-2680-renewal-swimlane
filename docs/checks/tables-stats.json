@@ -1,0 +1,21 @@
+{
+  "lanes": 6,
+  "steps": 23,
+  "edges": 24,
+  "events": 4,
+  "states": 7,
+  "transitions": 13,
+  "reminders": 3,
+  "escalations": 2,
+  "sheets": {
+    "01-步骤说明表": 23,
+    "02-状态枚举表": 7,
+    "03-状态流转表": 13,
+    "04-提醒规则表": 3,
+    "05-升级规则表": 2
+  },
+  "xlsx": {
+    "path": "docs/renewal-process-tables.xlsx",
+    "bytes": 18947
+  }
+}
